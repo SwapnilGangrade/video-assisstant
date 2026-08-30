@@ -1,0 +1,14 @@
+AI-Video-assisstant/
+├── .env
+├── .venv/
+├── requirements.txt
+├── project_structure.txt
+├── core/
+│   ├── extractor.py
+│   ├── summarizer.py
+│   └── transcriber.py
+├── utils/
+│   ├── audio_processor.py
+│   └── test.py
+└── downloads/
+    └── (downloaded audio files will appear here)
