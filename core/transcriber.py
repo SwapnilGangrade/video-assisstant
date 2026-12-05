@@ -4,9 +4,15 @@ import requests
 from pydub import AudioSegment
 
 # Sarvam's sync STT-translate API rejects audio longer than 30s.
-# We slice each chunk into 25s pieces (with a 5s safety margin) before sending.
+# We slice each chunk into 25s pieces (with a 5s safety margin) before sending, so 25+5 = 30s
 SARVAM_PIECE_SECONDS = 25
 
+
+# It reads the WHISPER_MODEL environment variable.
+
+# If it exists, that value is used.
+# Otherwise, it defaults to "small".
+# For example, WHISPER_MODEL=medium makes the app use the medium Whisper model.
 
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
 
@@ -17,7 +23,7 @@ SARVAM_MODEL = os.getenv("SARVAM_STT_MODEL", "saaras:v2.5")
 
 _model = None
 
-
+# this will load whisper model not sarvam model
 def load_model():
 
     global _model  

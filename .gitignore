@@ -1,1 +1,24 @@
+# Environment
 .env
+.env.*
+
+# Virtual environments
+.venv/
+venv/
+utils/downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Audio/downloads
+downloads/*
+!downloads/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

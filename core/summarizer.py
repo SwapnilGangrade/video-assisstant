@@ -1,4 +1,4 @@
-from langchain_mistralai import ChatMistralAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -7,13 +7,21 @@ from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 import os 
 
 def get_llm():
-    return ChatMistralAI(model = "mistral-small-latest", mistral_api_key = os.getenv("MISTRAL_API_KEY"),temperature=0.3)
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set in environment / .env")
+
+    return ChatGoogleGenerativeAI(
+        model="gemini-3.6-flash",
+        api_key=api_key,
+        vertexai=False,
+    )
 
 
 def split_transcript(transcript: str) -> list:
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 3500,
-        chunk_overlap = 230
+        chunk_size = 3000,
+        chunk_overlap = 200
     )
 
     return splitter.split_text(transcript)
@@ -23,7 +31,7 @@ def summarize(transcript : str) -> str:
 
     map_prompt = ChatPromptTemplate.from_messages(
         [
-        ("system", "Summarize this portion of a meeting/video transcript concisely without missing on any detail & topic present in it."),
+        ("system", "Summarize this portion of a meeting/lecture transcript concisely without missing on any detail/concept/question mentioned in it."),
         ("human", "{text}"),
     ]
     )
@@ -40,8 +48,9 @@ def summarize(transcript : str) -> str:
         [
         (
             "system",
-            "You are an expert & experienced meeting summarizer. Combine these partial summaries "
-            "into one final professional meeting summary in bullet points. Do not miss any detail or topic present in the summaries. If something repeats, include it just once to reduce redundancy in the output summary.",
+            "You are an expert, experienced and analytical meeting/lecture summarizer. Combine these partial summaries "
+            "into one final professional & coherent meeting/lecture summary in precise bullet points in the right order for the best understanding."
+            "Do this  without missing on any detail/concept/question mentioned in it."
         ),
         ("human", "{text}"),
     ]
@@ -63,7 +72,7 @@ def generate_title(transcipt : str) -> str:
         ChatPromptTemplate.from_messages([
              (
                 "system",
-                "Based on the meeting/video transcript, generate a short professional meeting/video title "
+                "Based on the meeting/lecture transcript, generate a short professional meeting/lecture title "
                 "(max 8 words). Only return the title, nothing else.",
             ),
             ("human", "{text}"),
@@ -72,7 +81,4 @@ def generate_title(transcipt : str) -> str:
         |StrOutputParser()
     )
 
-    return title_chain.invoke(transcipt[:3500])
-
-
-
+    return title_chain.invoke(transcipt[:2000])

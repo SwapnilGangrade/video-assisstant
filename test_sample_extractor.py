@@ -14,8 +14,8 @@ from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 
 
-source = "https://youtu.be/_Q-e_nczWqM?si=GNSeVw4oUDajCDRg"
-language = "english"   # "english" → for using Whisper, "hinglish" → for using Sarvam
+source = "https://youtu.be/XtvtzFF7-Ac?si=ag5wxPRTguetYpVn"
+language = "Hinglish"   # "english" → for using Whisper, "hinglish" → for using Sarvam
 
 
 
